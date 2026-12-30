@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Templo de Salomão — Reconstrução Bíblica 2D &amp; 3D em Côvados</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+</head>
+<body>
+  <div id="app" class="app-shell">
+    <!-- Barra Superior -->
+    <header class="topbar">
+      <div class="topbar-brand">
+        <div class="brand-emblem" title="Eixo Leste–Oeste (90°–270°) · Jerusalém">✡</div>
+        <div class="brand-text">
+          <h1>Templo de Salomão</h1>
+          <span class="brand-subtitle">Monte Moriá · Jerusalém (31°46'41" N, 35°14'07" E) · 1 unit = 1 côvado</span>
+        </div>
+      </div>
+
+      <div class="topbar-controls">
+        <!-- Modo de Visualização -->
+        <div class="control-group" role="group" aria-label="Modo de visualização">
+          <span class="control-label">Visão</span>
+          <div class="segmented" id="view-mode-group">
+            <button type="button" class="seg-btn active" data-view="3d">3D</button>
+            <button type="button" class="seg-btn" data-view="2d">Planta 2D</button>
+            <button type="button" class="seg-btn" data-view="split">Dividido</button>
+          </div>
+        </div>
+
+        <!-- Padrão de Côvado -->
+        <div class="control-group" role="group" aria-label="Padrão do côvado">
+          <span class="control-label">Côvado</span>
+          <div class="segmented" id="cubit-standard-group">
+            <button type="button" class="seg-btn active" data-cubit="standard" title="Côvado padrão (~45 cm, 1 Reis 6)">0,45 m</button>
+            <button type="button" class="seg-btn" data-cubit="royal" title="Primeira medida / Côvado real (~52,5 cm, 2 Cr 3:3)">0,525 m</button>
+          </div>
+        </div>
+
+        <!-- Altura do Pórtico -->
+        <div class="control-group" role="group" aria-label="Altura do Pórtico">
+          <span class="control-label">Pórtico (Ulam)</span>
+          <div class="segmented" id="porch-height-group">
+            <button type="button" class="seg-btn active" data-porch="30" title="Alinhado ao teto da casa (1 Rs 6:2–3)">30 côv</button>
+            <button type="button" class="seg-btn" data-porch="120" title="Torre monumental de 120 côvados (2 Cr 3:4)">120 côv</button>
+          </div>
+        </div>
+
+        <button type="button" id="btn-toggle-panels" class="icon-btn" title="Recolher ou expandir painéis laterais">
+          Painéis
+        </button>
+      </div>
+    </header>
+
+    <!-- Área Principal -->
+    <main class="workspace">
+      <!-- Painel Esquerdo: Controles 3D, Câmeras, Astronomia e Camadas -->
+      <aside id="left-panel" class="side-panel left-panel">
+        <div class="panel-header">
+          <h2>Exploração &amp; Alinhamento</h2>
+          <button type="button" class="collapse-btn" data-collapse="left-panel" title="Recolher painel">‹</button>
+        </div>
+        <div class="panel-scroll">
+          <!-- Modos de Corte e Inspeção 3D -->
+          <section class="panel-section">
+            <h3>Inspeção 3D (Externo / Interno)</h3>
+            <div class="btn-grid-2" id="inspect-mode-group">
+              <button type="button" class="chip-btn active" data-inspect="complete">Completo</button>
+              <button type="button" class="chip-btn" data-inspect="no_roof">Sem Teto</button>
+              <button type="button" class="chip-btn" data-inspect="cutaway_ns">Corte L–O</button>
+              <button type="button" class="chip-btn" data-inspect="xray">Raio-X</button>
+              <button type="button" class="chip-btn span-2" data-inspect="interior">Entrar no Lugar Santo</button>
+            </div>
+            <div class="slider-row">
+              <label for="height-slice-slider">
+                <span>Corte de Altura</span>
+                <strong id="height-slice-val">Desligado (40+ côv)</strong>
+              </label>
+              <input id="height-slice-slider" type="range" min="4" max="40" step="1" value="40" />
+            </div>
+          </section>
+
+          <!-- Câmeras Rápidas -->
+          <section class="panel-section">
+            <h3>Ângulos de Câmera</h3>
+            <div class="btn-grid-2" id="camera-presets-group">
+              <button type="button" class="chip-btn" data-cam="overview">Panorama Moriá</button>
+              <button type="button" class="chip-btn" data-cam="east_facade">Fachada Leste</button>
+              <button type="button" class="chip-btn" data-cam="holy_place">Lugar Santo</button>
+              <button type="button" class="chip-btn" data-cam="holy_of_holies">Santo dos Santos</button>
+              <button type="button" class="chip-btn" data-cam="molten_sea">Mar de Fundição</button>
+              <button type="button" class="chip-btn" data-cam="side_chambers">Câmaras &amp; Escada</button>
+            </div>
+          </section>
+
+          <!-- Simulador Solar, Lunar & Trópico de Câncer -->
+          <section class="panel-section">
+            <h3>Sol, Lua, Jerusalém &amp; Trópico</h3>
+            <div class="solar-info-pill" id="tropics-summary">
+              Jerusalém está <strong>8,34° ao Norte</strong> do Trópico de Câncer (23°26' N). Ao meio-dia, o Sol culmina sempre ao <strong>Sul</strong>.
+            </div>
+            <label class="field-label" for="solar-preset-select">Data Astronômica</label>
+            <select id="solar-preset-select" class="select-input">
+              <option value="equinox_autumn">Equinócio de Outono (Dedicação · 1 Rs 8:2)</option>
+              <option value="equinox_spring">Equinócio de Primavera (Páscoa / Nisã)</option>
+              <option value="solstice_summer">Solstício de Verão (Sol no Trópico de Câncer)</option>
+              <option value="solstice_winter">Solstício de Inverno (21 Dez)</option>
+            </select>
+
+            <label class="field-label mt-sm" for="lunar-phase-select">Fase Lunar</label>
+            <select id="lunar-phase-select" class="select-input">
+              <option value="full_moon" selected>Lua Cheia (15 Nisã / Sucot · 100%)</option>
+              <option value="waxing_crescent">Lua Crescente (Rosh Chodesh · 25%)</option>
+              <option value="first_quarter">Quarto Crescente (50%)</option>
+              <option value="waning_gibbous">Minguante Gibosa (78%)</option>
+              <option value="last_quarter">Quarto Minguante (50%)</option>
+              <option value="new_moon">Lua Nova (Rosh Chodesh · 2%)</option>
+            </select>
+
+            <div class="slider-row">
+              <label for="solar-hour-slider">
+                <span>Hora Local (24h)</span>
+                <strong id="solar-hour-val">07:15</strong>
+              </label>
+              <input id="solar-hour-slider" type="range" min="0" max="24" step="0.05" value="7.25" />
+            </div>
+
+            <div class="solar-actions">
+              <button type="button" id="btn-solar-sunrise" class="mini-btn">Nascer</button>
+              <button type="button" id="btn-solar-noon" class="mini-btn">Meio-Dia</button>
+              <button type="button" id="btn-solar-sunset" class="mini-btn">Pôr</button>
+              <button type="button" id="btn-solar-night" class="mini-btn">Noite</button>
+            </div>
+            <div class="lunar-actions">
+              <button type="button" id="btn-lunar-rise" class="mini-btn lunar-btn">☾ Nascer Lua</button>
+              <button type="button" id="btn-lunar-high" class="mini-btn lunar-btn">☾ Lua no Alto</button>
+            </div>
+            <button type="button" id="btn-solar-play" class="mini-btn primary solar-play-btn">▶ Animar Ciclo 24h (Sol &amp; Lua)</button>
+
+            <div class="telemetry-grid" id="solar-telemetry">
+              <div><span>Sol · Azimute</span><strong id="tel-azimuth">90,0°</strong></div>
+              <div><span>Sol · Elevação</span><strong id="tel-elevation">15,2°</strong></div>
+              <div><span>Nascer Solar</span><strong id="tel-sunrise">90,0° (L)</strong></div>
+              <div><span>Culminação</span><strong id="tel-noon">58,2° (S)</strong></div>
+            </div>
+
+            <div class="telemetry-grid lunar-telemetry" id="lunar-telemetry">
+              <div><span>Lua · Azimute</span><strong id="tel-moon-azimuth">—</strong></div>
+              <div><span>Lua · Elevação</span><strong id="tel-moon-elevation">—</strong></div>
+              <div><span>Fase Lunar</span><strong id="tel-moon-phase">Cheia (100%)</strong></div>
+              <div><span>Nascer Lunar</span><strong id="tel-moon-rise">—</strong></div>
+            </div>
+          </section>
+
+          <!-- Camadas Visíveis -->
+          <section class="panel-section">
+            <h3>Camadas da Maquete</h3>
+            <div class="toggle-list">
+              <label class="toggle-item"><input type="checkbox" id="layer-geo" checked /> <span>Linhas Cardeais, Trópico &amp; Sol</span></label>
+              <label class="toggle-item"><input type="checkbox" id="layer-moon" checked /> <span>Lua, Caminho Lunar &amp; Projeção (3D/2D)</span></label>
+              <label class="toggle-item"><input type="checkbox" id="layer-labels" checked /> <span>Rótulos no Cenário 3D</span></label>
+              <label class="toggle-item"><input type="checkbox" id="layer-outer-court" checked /> <span>Átrio Grande &amp; Relevo Moriá</span></label>
+              <label class="toggle-item"><input type="checkbox" id="layer-chambers" checked /> <span>Câmaras Laterais (3 andares)</span></label>
+            </div>
+          </section>
+        </div>
+      </aside>
+
+      <!-- Palco Central (3D + 2D) -->
+      <section class="stage-area" id="stage-area" data-mode="3d">
+        <!-- Botões flutuantes para reabrir painéis recolhidos -->
+        <button type="button" id="reopen-left" class="reopen-btn left hidden" title="Mostrar painel de exploração">›</button>
+        <button type="button" id="reopen-right" class="reopen-btn right hidden" title="Mostrar inspetor escritural">‹</button>
+
+        <!-- Container 3D -->
+        <div id="view-3d" class="viewport-pane viewport-3d">
+          <canvas id="canvas-3d"></canvas>
+          <div id="labels-3d-overlay" class="labels-3d-overlay"></div>
+          <div id="hover-tooltip-3d" class="hover-tooltip hidden"></div>
+
+          <div class="viewport-badge top-left">
+            <span class="badge-dot"></span>
+            <span id="badge-3d-status">Vista 3D · Arraste para girar 360° · Scroll para zoom · Clique para inspecionar</span>
+          </div>
+
+          <div class="compass-hud" id="compass-hud" title="Orientação em tempo real (N = -Z, L = +X)">
+            <div class="compass-ring" id="compass-ring">
+              <span class="c-n">N</span>
+              <span class="c-e">L</span>
+              <span class="c-s">S</span>
+              <span class="c-w">O</span>
+              <div class="compass-needle"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Container 2D -->
+        <div id="view-2d" class="viewport-pane viewport-2d">
+          <div class="toolbar-2d">
+            <div class="segmented" id="map2d-view-group">
+              <button type="button" class="seg-btn active" data-mapview="ground">Planta Térreo</button>
+              <button type="button" class="seg-btn" data-mapview="upper">2º e 3º Andares</button>
+              <button type="button" class="seg-btn" data-mapview="section">Corte L–O</button>
+              <button type="button" class="seg-btn" data-mapview="jerusalem">Jerusalém &amp; Trópico</button>
+            </div>
+            <div class="tools-2d-right">
+              <button type="button" id="btn-2d-ruler" class="mini-btn" title="Medir distância em côvados e metros">Régua</button>
+              <button type="button" id="btn-2d-grid" class="mini-btn active" title="Mostrar grade em côvados">Grade</button>
+              <button type="button" id="btn-2d-dims" class="mini-btn active" title="Mostrar cotas arquitetônicas">Cotas</button>
+              <button type="button" id="btn-2d-zoom-in" class="mini-btn" title="Aproximar">+</button>
+              <button type="button" id="btn-2d-zoom-out" class="mini-btn" title="Afastar">−</button>
+              <button type="button" id="btn-2d-reset" class="mini-btn" title="Centralizar planta">Ajustar</button>
+            </div>
+          </div>
+          <canvas id="canvas-2d"></canvas>
+          <div id="hud-2d-coords" class="hud-2d-coords">X: 0 côv (L/O) · Z: 0 côv (N/S)</div>
+        </div>
+      </section>
+
+      <!-- Painel Direito: Inspetor Escritural, Catálogo e Fidelidade -->
+      <aside id="right-panel" class="side-panel right-panel">
+        <div class="panel-header">
+          <div class="tabs-bar" id="right-tabs">
+            <button type="button" class="tab-btn active" data-tab="inspector">Inspetor</button>
+            <button type="button" class="tab-btn" data-tab="catalog">Catálogo</button>
+            <button type="button" class="tab-btn" data-tab="fidelity">Escritura vs. Inferido</button>
+          </div>
+          <button type="button" class="collapse-btn" data-collapse="right-panel" title="Recolher painel">›</button>
+        </div>
+
+        <div class="panel-scroll">
+          <div id="tab-inspector" class="tab-content active"></div>
+          <div id="tab-catalog" class="tab-content"></div>
+          <div id="tab-fidelity" class="tab-content"></div>
+        </div>
+      </aside>
+    </main>
+  </div>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>

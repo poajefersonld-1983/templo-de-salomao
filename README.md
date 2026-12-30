@@ -1,0 +1,54 @@
+# Templo de Salomão — Reconstrução Bíblica Interativa (2D & 3D em Côvados)
+
+Aplicação web interativa em **2D e 3D** do **Templo de Salomão**, modelada fielmente às Escrituras (**1 Reis 6–8**, **2 Crônicas 3–5**, **Êxodo 25–30** e **Ezequiel 8:16 / 47:1**) na escala nativa `1 unidade = 1 côvado` e alinhada geograficamente e astronomicamente ao **Monte Moriá, Jerusalém (`31°46'41" N, 35°14'07" E`)**.
+
+- **Acesse online (GitHub Pages):** https://poajefersonld-1983.github.io/templo-de-salomao/
+- **Download do executável Windows 64-bit (Rust puro, sem dependências externas):** [Release v1.0.0](https://github.com/poajefersonld-1983/templo-de-salomao/releases/tag/v1.0.0) (ou pasta [`release-windows/`](release-windows/))
+
+---
+
+## Principais Recursos
+
+### 1. Maquete 3D Interativa 360° (Three.js)
+- **Modos de inspeção externa e interna:** *Completo*, *Sem Teto*, *Corte Longitudinal L–O*, *Raio-X*, *Entrar no Lugar Santo* e **Slider de Corte Vertical (4 a 40+ côvados)**.
+- **Alternância de medidas em tempo real:**
+  - **Côvado Padrão (`0,45 m`)** vs. **Côvado Real / 1ª Medida (`0,525 m`, 2 Cr 3:3)**.
+  - **Pórtico (*Ulam*):** **30 côvados** (1 Rs 6) vs. **120 côvados** (2 Cr 3:4).
+- **Interior Sagrado completo:** Santo dos Santos (`20×20×20` côv + Câmara Superior de `10` côv), Arca da Aliança com varais, 2 Grandes Querubins (`10` côv alt × `20` côv envergadura), Véu (*Parokhet*) e portas de oliveira, Lugar Santo (`40×20×30` côv) com janelas de clerestório, Altar de Incenso, 10 Candelabros e 10 Mesas dos Pães (`5` ao Sul, `5` ao Norte).
+- **Exterior e Átrio Interno:** Colunas Jaquim (Sul) e Boaz (Norte), Câmaras Laterais de 3 andares (`5`, `6` e `7` côv sobre ressaltos de pedra com escada em caracol ao Sul), Altar de Holocausto (`20×20×10` côv), Mar de Fundição (`Ø 10×5` côv a Sudeste sobre 12 Bois nas 4 direções cardeais), 10 Bases Móveis com Pias e muro de 3 fiadas de pedra + 1 fiada de cedro.
+
+### 2. Planta Arquitetônica 2D Interativa (4 Vistas + Régua)
+- **Planta Térreo**, **2º e 3º Andares** (ressaltos 5→6→7 côv), **Corte Longitudinal L–O** e **Mapa de Jerusalém & Trópico**.
+- **Modo Dividido (3D + 2D)** sincronizado, zoom, pan, cotas dinâmicas e **Régua de Medição** em côvados e metros.
+
+### 3. Alinhamento em Jerusalém, Trópico de Câncer, Sol e Caminho da Lua
+- **Orientação cardeal bíblica:** fachada voltada para o **Leste (`90°`)** e Santo dos Santos a **Oeste (`270°`)**, com relevo contextual do Monte Moriá, Vale do Cedrom, Monte das Oliveiras e Cidade de Davi / Ofel.
+- **Relação ao Trópico de Câncer (`23°26' N`):** Jerusalém está `8,34°` (`~927 km`) ao Norte do Trópico, fazendo com que o Sol culmine sempre ao Sul (`34,8°` no inverno a `81,7°` no verão).
+- **Simulador 24h de Sol e Lua:** fases lunares (Lua Cheia em 15 Nisã / Sucot, Crescente, Quarto Crescente, Minguante e Nova), **caminho celeste 3D da Lua em tubo luminoso**, **projeção do caminho lunar no solo**, **linha de prumo e marcador no chão**, **caminho e projeção lunar em todas as vistas 2D**, estrelas noturnas e atalhos rápidos **`☾ Nascer Lua`** e **`☾ Lua no Alto`**.
+
+### 4. Inspetor Escritural e Transparência
+- Clique em qualquer estrutura no 3D, no 2D ou no Catálogo para consultar versículos, medidas em côvados/metros e a distinção clara entre **Bíblico Explícito** e **Reconstrução Arquitetônica**.
+
+---
+
+## Executável Windows (Rust Puro)
+
+O executável portátil `release-windows/templo-de-salomao.exe` foi compilado em **Rust puro usando apenas a biblioteca padrão (`std`)**, com **zero dependências externas**, sem gravação em disco, sem acesso à internet e escutando estritamente em `127.0.0.1`.
+
+- **SHA-256 (`v1.0.0`):** `5e44212ec797fa5c7c4f2fafe6d49a27aa6dbafb8dc8952da883adf5525dfdb3`
+- Mais detalhes de auditoria e compilação em [`release-windows/README-WINDOWS.md`](release-windows/README-WINDOWS.md).
+
+---
+
+## Rodar ou Compilar Localmente
+
+```bash
+# 1. Frontend (Vite + Three.js)
+npm install
+npm run dev       # servidor de desenvolvimento
+npm run build     # gera dist/
+
+# 2. Executável standalone em Rust (embute dist/ na memória)
+cd rust-app
+cargo build --release
+```

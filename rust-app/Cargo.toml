@@ -1,0 +1,13 @@
+[package]
+name = "templo-de-salomao"
+version = "1.0.0"
+edition = "2021"
+description = "Executavel local standalone para a reconstrucao biblica 2D e 3D do Templo de Salomao (Jerusalem)."
+
+[dependencies]
+# Zero dependencias externas propositalmente: apenas biblioteca padrao oficial do Rust (std).
+
+[profile.release]
+opt-level = "s"
+lto = true
+strip = "debuginfo"

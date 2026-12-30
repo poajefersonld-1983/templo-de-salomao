@@ -1,0 +1,18 @@
+{
+  "name": "templo-de-salomao",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Maquete interativa 2D e 3D do Templo de Salomão em côvados, fiel às Escrituras e alinhada a Jerusalém.",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "three": "^0.187.0"
+  },
+  "devDependencies": {
+    "vite": "^8.0.0"
+  }
+}
