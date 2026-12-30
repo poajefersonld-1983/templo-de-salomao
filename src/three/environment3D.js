@@ -318,6 +318,59 @@ export function buildEnvironment3D(materials) {
   root.add(geoOverlayGroup);
 
   // =========================================================================
+  // 2B. PLANO DE SATÉLITE GEORREFERENCIADO (MODO "3D NO SATÉLITE")
+  // =========================================================================
+  const satelliteGroundGroup = new THREE.Group();
+  satelliteGroundGroup.visible = false;
+
+  const satGeo = new THREE.PlaneGeometry(1, 1);
+  satGeo.rotateX(-Math.PI / 2);
+  const satTexLoader = new THREE.TextureLoader();
+  const satGroundTex = satTexLoader.load('./satellite/satelite-esplanada-limpa.jpg');
+  satGroundTex.colorSpace = THREE.SRGBColorSpace;
+  satGroundTex.anisotropy = 8;
+
+  const satGroundMesh = new THREE.Mesh(
+    satGeo,
+    new THREE.MeshStandardMaterial({
+      map: satGroundTex,
+      roughness: 0.96,
+      metalness: 0.0,
+    })
+  );
+  satGroundMesh.receiveShadow = true;
+  satelliteGroundGroup.add(satGroundMesh);
+
+  const satSurroundGeo = new THREE.PlaneGeometry(2600, 2600);
+  satSurroundGeo.rotateX(-Math.PI / 2);
+  const satSurround = new THREE.Mesh(
+    satSurroundGeo,
+    new THREE.MeshStandardMaterial({ color: 0x9b9282, roughness: 1.0, metalness: 0.0 })
+  );
+  satSurround.position.y = -0.35;
+  satSurround.receiveShadow = true;
+  satelliteGroundGroup.add(satSurround);
+
+  function updateSatelliteGroundScale(cubitMeters = 0.45) {
+    const DOME_LAT = 31.77808;
+    const mPerPx = (156543.03392 * Math.cos((DOME_LAT * Math.PI) / 180)) / Math.pow(2, 19);
+    const pxPerCubit = cubitMeters / mPerPx;
+    const imgW = 1536;
+    const imgH = 1280;
+    const domeX = 584.99;
+    const domeY = 643.55;
+
+    satGroundMesh.scale.set(imgW / pxPerCubit, 1, imgH / pxPerCubit);
+    satGroundMesh.position.set(
+      -20 + (imgW / 2 - domeX) / pxPerCubit,
+      -0.18,
+      (imgH / 2 - domeY) / pxPerCubit
+    );
+  }
+  updateSatelliteGroundScale(0.45);
+  root.add(satelliteGroundGroup);
+
+  // =========================================================================
   // 3. LUA (ESFERA COM FASE REAL, CAMINHO CELESTE 3D, PROJEÇÃO NO SOLO E ESTRELAS)
   // =========================================================================
   const lunarGroup = new THREE.Group();
@@ -678,10 +731,12 @@ export function buildEnvironment3D(materials) {
     root,
     outerCourtGroup,
     geoOverlayGroup,
+    satelliteGroundGroup,
     lunarGroup,
     updateSolarArc,
     updateSunVisual,
     updateLunarArc,
     updateMoonVisual,
+    updateSatelliteGroundScale,
   };
 }

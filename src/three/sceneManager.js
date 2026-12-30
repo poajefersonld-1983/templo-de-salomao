@@ -104,12 +104,23 @@ export class TempleSceneManager {
     this.temple = buildTempleComplex(this.materials);
     this.scene.add(this.temple.root);
 
+    // Localiza o piso do Átrio Interno para torná-lo translúcido no modo 3D no Satélite
+    this.innerFloorMesh = null;
+    this.temple.root.traverse((obj) => {
+      if (obj.isMesh && obj.userData?.structureId === 'inner_court' && obj.geometry?.parameters?.width === 200) {
+        obj.material = obj.material.clone();
+        this.innerFloorMesh = obj;
+      }
+    });
+
     this.env = buildEnvironment3D(this.materials);
     this.scene.add(this.env.root);
 
     // Estado interno
     this.showLabels = true;
     this.showChambers = true;
+    this.showOuterCourt = true;
+    this.satellite3DMode = false;
     this.showMoon = true;
     this.inspectMode = 'complete';
     this.porchHeight = 30;
@@ -284,6 +295,36 @@ export class TempleSceneManager {
     }
   }
 
+  setSatellite3DMode(enabled, cubitMeters = 0.45) {
+    this.satellite3DMode = enabled;
+    this.env.satelliteGroundGroup.visible = enabled;
+    this.env.outerCourtGroup.visible = enabled ? false : this.showOuterCourt;
+    this.env.updateSatelliteGroundScale(cubitMeters);
+
+    if (this.innerFloorMesh) {
+      this.innerFloorMesh.material.transparent = enabled;
+      this.innerFloorMesh.material.opacity = enabled ? 0.25 : 1.0;
+      this.innerFloorMesh.material.needsUpdate = true;
+    }
+
+    if (enabled) {
+      this.materials.bronze.metalness = 0.46;
+      this.materials.bronze.roughness = 0.46;
+      this.materials.darkBronze.metalness = 0.42;
+      this.materials.darkBronze.roughness = 0.50;
+      this.flyTo([215, 138, 228], [22, 8, -4]);
+    } else {
+      this.materials.bronze.metalness = 0.82;
+      this.materials.bronze.roughness = 0.36;
+      this.materials.darkBronze.metalness = 0.78;
+      this.materials.darkBronze.roughness = 0.45;
+    }
+  }
+
+  updateSatelliteScale(cubitMeters) {
+    this.env.updateSatelliteGroundScale(cubitMeters);
+  }
+
   setLayers({ geo, moon, labels, outerCourt, chambers }) {
     if (geo !== undefined) this.env.geoOverlayGroup.visible = geo;
     if (moon !== undefined) {
@@ -298,7 +339,10 @@ export class TempleSceneManager {
       this.showLabels = labels;
       this.labelsOverlay.style.display = labels ? 'block' : 'none';
     }
-    if (outerCourt !== undefined) this.env.outerCourtGroup.visible = outerCourt;
+    if (outerCourt !== undefined) {
+      this.showOuterCourt = outerCourt;
+      if (!this.satellite3DMode) this.env.outerCourtGroup.visible = outerCourt;
+    }
     if (chambers !== undefined) {
       this.showChambers = chambers;
       this.temple.chambersGroup.visible = chambers;

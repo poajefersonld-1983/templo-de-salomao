@@ -4,7 +4,7 @@ import { Plan2DRenderer } from './map2d/plan2DRenderer.js';
 import { SatelliteRenderer } from './satellite/satelliteRenderer.js';
 import { UIController } from './ui/uiController.js';
 import { computeDaySummary, computeMoonSummary, SOLAR_PRESETS } from './data/astronomy.js';
-import { STRUCTURE_MAP } from './data/scriptureData.js';
+import { CUBIT_STANDARDS, STRUCTURE_MAP } from './data/scriptureData.js';
 
 const CUSTOM_NAMES_KEY = 'templo_salomao_custom_names_v1';
 
@@ -117,6 +117,17 @@ ui = new UIController(state, {
     state.viewMode = mode;
     stageEl.dataset.mode = mode;
     const isSat = mode.startsWith('sat_');
+    const is3DSat = mode === '3d_sat';
+    const badge3D = document.getElementById('badge-3d-status');
+
+    if (mode === '3d' || mode === 'split' || is3DSat) {
+      scene3D.setSatellite3DMode(is3DSat, CUBIT_STANDARDS[state.cubitStandard].meters);
+      if (badge3D) {
+        badge3D.textContent = is3DSat
+          ? '3D no Satélite Didático (Jerusalém · Zoom 19) · Arraste para girar 360° · Scroll para zoom'
+          : 'Vista 3D · Arraste para girar 360° · Scroll para zoom · Clique para inspecionar';
+      }
+    }
     if (isSat) {
       satView.setMode(mode);
       ui.syncSatelliteToolbar(mode, satView.showLandmarks);
@@ -136,6 +147,7 @@ ui = new UIController(state, {
     plan2D.render();
     satView.cubitStandard = std;
     satView.render();
+    scene3D.updateSatelliteScale(CUBIT_STANDARDS[std].meters);
     ui.renderInspector();
   },
   setPorchHeight: (heightCubits) => {

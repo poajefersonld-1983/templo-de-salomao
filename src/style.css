@@ -541,7 +541,9 @@ html, body {
 }
 
 .stage-area[data-mode="3d"] .viewport-2d,
-.stage-area[data-mode="3d"] .viewport-satellite {
+.stage-area[data-mode="3d"] .viewport-satellite,
+.stage-area[data-mode="3d_sat"] .viewport-2d,
+.stage-area[data-mode="3d_sat"] .viewport-satellite {
   display: none;
 }
 

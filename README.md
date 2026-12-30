@@ -3,7 +3,7 @@
 Aplicação web interativa em **2D e 3D** do **Templo de Salomão**, modelada fielmente às Escrituras (**1 Reis 6–8**, **2 Crônicas 3–5**, **Êxodo 25–30** e **Ezequiel 8:16 / 47:1**) na escala nativa `1 unidade = 1 côvado` e alinhada geograficamente e astronomicamente ao **Monte Moriá, Jerusalém (`31°46'41" N, 35°14'07" E`)**.
 
 - **Acesse online (GitHub Pages):** https://poajefersonld-1983.github.io/templo-de-salomao/
-- **Download do executável Windows 64-bit (Rust puro, sem dependências externas):** [Última Release (v1.3.0)](https://github.com/poajefersonld-1983/templo-de-salomao/releases/latest) (ou pasta [`release-windows/`](release-windows/))
+- **Download do executável Windows 64-bit (Rust puro, sem dependências externas):** [Última Release (v1.4.0)](https://github.com/poajefersonld-1983/templo-de-salomao/releases/latest) (ou pasta [`release-windows/`](release-windows/))
 
 ---
 
@@ -21,7 +21,8 @@ Aplicação web interativa em **2D e 3D** do **Templo de Salomão**, modelada fi
 - **Planta Térreo**, **2º e 3º Andares** (ressaltos 5→6→7 côv), **Corte Longitudinal L–O** e **Mapa de Jerusalém & Trópico**.
 - **Modo Dividido (3D + 2D)** sincronizado, zoom, pan, cotas dinâmicas e **Régua de Medição** em côvados e metros.
 
-### 3. Visões de Satélite de Jerusalém (3 Abas Interativas)
+### 3. Visões de Satélite de Jerusalém (`3D no Satélite` + 3 Abas 2D)
+- **`3D no Satélite`:** modelo 3D interativo completo em 360° (Three.js) erguido diretamente sobre a esplanada limpa de satélite do Monte do Templo em Jerusalém (sem o Domo da Rocha), mantendo todos os cortes internos, Pórtico `30`/`120` côv, Sol & Caminho da Lua e edição de nomes!
 - **`Satélite Atual`:** imagem real de satélite do Monte do Templo em Jerusalém (Zoom 19), com zoom, pan, coordenadas Lat/Lon ao vivo, marcos atuais e escala em côvados/metros.
 - **`Satélite + Templo`:** foto atual com o Domo da Rocha visível e a planta do Templo de Salomão sobreposta em escala real (`0,45 m` ou `0,525 m`), slider de opacidade (`15–100%`), alternância entre as **3 hipóteses arqueológicas** (*Consenso Central / Domo da Rocha*, *Hipótese Norte / Domo das Tábuas* e *Hipótese Sul / entre Domo e Al-Aqsa*), sincronização de nomes personalizados e projeção opcional de Sol e Lua.
 - **`Satélite Didático`:** reconstrução didática em vista de satélite com o Domo da Rocha removido digitalmente e o Templo de Salomão posicionado no local com sombras solares coerentes com a fotografia aérea.
@@ -41,7 +42,7 @@ Aplicação web interativa em **2D e 3D** do **Templo de Salomão**, modelada fi
 
 O executável portátil `release-windows/templo-de-salomao.exe` foi compilado em **Rust puro usando apenas a biblioteca padrão (`std`)**, com **zero dependências externas**, sem gravação em disco, sem acesso à internet e escutando estritamente em `127.0.0.1`.
 
-- **SHA-256 (`v1.3.0`):** `6f372f6b8da42dc24772a56f9514c6138c93ae9d135aba4c4625652759ca96fb`
+- **SHA-256 (`v1.4.0`):** `5efef8d46758dad0fc26f1ffb8393bcdb11ceebc5239832f98bbddcd72d0d041`
 - Mais detalhes de auditoria e compilação em [`release-windows/README-WINDOWS.md`](release-windows/README-WINDOWS.md).
 
 ---
