@@ -109,6 +109,10 @@ export class UIController {
       this.cb.setLunarPhase(lunarSelect.value);
     });
 
+    document.getElementById('btn-lunar-lock').addEventListener('click', () => {
+      this.cb.toggleLunarLock();
+    });
+
     solarHourSlider.addEventListener('input', () => {
       this.cb.setSolar(solarSelect.value, Number(solarHourSlider.value));
     });
@@ -211,6 +215,27 @@ export class UIController {
     document.querySelectorAll('.tab-content').forEach((c) => {
       c.classList.toggle('active', c.id === `tab-${tabId}`);
     });
+  }
+
+  syncLunarLockUI(solarPresetId, lunarPhaseId, lunarLocked) {
+    const lunarSelect = document.getElementById('lunar-phase-select');
+    const lockBtn = document.getElementById('btn-lunar-lock');
+    const noteEl = document.getElementById('lunar-sync-note');
+    const preset = SOLAR_PRESETS[solarPresetId] || SOLAR_PRESETS.equinox_autumn;
+
+    if (lunarSelect) {
+      lunarSelect.value = lunarPhaseId;
+      lunarSelect.disabled = lunarLocked;
+    }
+    if (lockBtn) {
+      lockBtn.classList.toggle('active', lunarLocked);
+      lockBtn.textContent = lunarLocked ? '🔒 Travada à data' : '🔓 Livre (travar)';
+    }
+    if (noteEl) {
+      noteEl.textContent = lunarLocked
+        ? preset.lunarSynergyNote || '🔒 Fase lunar sincronizada à data astronômica.'
+        : '🔓 Modo manual livre: você pode testar qualquer fase lunar. Clique em "Livre (travar)" para voltar à sinergia da data.';
+    }
   }
 
   updateSolarTelemetry(sunPos, summary, solarHour, isPlaying, moonPos, moonSummary) {

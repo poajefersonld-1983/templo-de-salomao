@@ -32,7 +32,8 @@ const state = {
   porchHeight: 30, // 30 | 120
   inspectMode: 'complete',
   solarPreset: 'equinox_autumn',
-  lunarPhase: 'full_moon',
+  lunarLocked: true,
+  lunarPhase: SOLAR_PRESETS.equinox_autumn.lockedLunarPhase,
   solarHour: 7.25,
   solarPlaying: false,
   showMoon: true,
@@ -76,6 +77,12 @@ plan2D = new Plan2DRenderer(canvas2D, hud2DCoords, {
 });
 
 function applySolarUpdate() {
+  if (state.lunarLocked) {
+    const preset = SOLAR_PRESETS[state.solarPreset] || SOLAR_PRESETS.equinox_autumn;
+    if (preset.lockedLunarPhase) {
+      state.lunarPhase = preset.lockedLunarPhase;
+    }
+  }
   const { sunPos, summary, moonPos, moonSummary } = scene3D.updateSolar(
     state.solarPreset,
     state.solarHour,
@@ -86,6 +93,7 @@ function applySolarUpdate() {
   plan2D.solarHour = state.solarHour;
   plan2D.showMoon = state.showMoon;
   plan2D.render();
+  ui.syncLunarLockUI(state.solarPreset, state.lunarPhase, state.lunarLocked);
   ui.updateSolarTelemetry(sunPos, summary, state.solarHour, state.solarPlaying, moonPos, moonSummary);
 }
 
@@ -144,10 +152,23 @@ ui = new UIController(state, {
   setSolar: (presetId, hour) => {
     state.solarPreset = presetId;
     state.solarHour = hour;
+    if (state.lunarLocked) {
+      const preset = SOLAR_PRESETS[presetId] || SOLAR_PRESETS.equinox_autumn;
+      if (preset.lockedLunarPhase) state.lunarPhase = preset.lockedLunarPhase;
+    }
     applySolarUpdate();
   },
   setLunarPhase: (lunarPhase) => {
+    if (state.lunarLocked) return;
     state.lunarPhase = lunarPhase;
+    applySolarUpdate();
+  },
+  toggleLunarLock: () => {
+    state.lunarLocked = !state.lunarLocked;
+    if (state.lunarLocked) {
+      const preset = SOLAR_PRESETS[state.solarPreset] || SOLAR_PRESETS.equinox_autumn;
+      if (preset.lockedLunarPhase) state.lunarPhase = preset.lockedLunarPhase;
+    }
     applySolarUpdate();
   },
   jumpSolar: (phase) => {

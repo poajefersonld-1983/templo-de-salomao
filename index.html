@@ -104,14 +104,18 @@
             </div>
             <label class="field-label" for="solar-preset-select">Data Astronômica</label>
             <select id="solar-preset-select" class="select-input">
-              <option value="equinox_autumn">Equinócio de Outono (Dedicação · 1 Rs 8:2)</option>
-              <option value="equinox_spring">Equinócio de Primavera (Páscoa / Nisã)</option>
+              <option value="equinox_autumn">Equinócio de Outono (Dedicação · 15 Etanim)</option>
+              <option value="equinox_spring">Equinócio de Primavera (Páscoa · 15 Nisã)</option>
+              <option value="rosh_chodesh_tishri">Rosh Chodesh — 1º Tishri / Trombetas (Lua Nova)</option>
               <option value="solstice_summer">Solstício de Verão (Sol no Trópico de Câncer)</option>
               <option value="solstice_winter">Solstício de Inverno (21 Dez)</option>
             </select>
 
-            <label class="field-label mt-sm" for="lunar-phase-select">Fase Lunar</label>
-            <select id="lunar-phase-select" class="select-input">
+            <div class="field-label-row mt-sm">
+              <label class="field-label" for="lunar-phase-select">Fase Lunar</label>
+              <button type="button" id="btn-lunar-lock" class="lock-pill active" title="Travar ou destravar a fase lunar em sinergia com a data astronômica">🔒 Travada à data</button>
+            </div>
+            <select id="lunar-phase-select" class="select-input" disabled>
               <option value="full_moon" selected>Lua Cheia (15 Nisã / Sucot · 100%)</option>
               <option value="waxing_crescent">Lua Crescente (Rosh Chodesh · 25%)</option>
               <option value="first_quarter">Quarto Crescente (50%)</option>
@@ -119,6 +123,7 @@
               <option value="last_quarter">Quarto Minguante (50%)</option>
               <option value="new_moon">Lua Nova (Rosh Chodesh · 2%)</option>
             </select>
+            <div id="lunar-sync-note" class="lunar-sync-note"></div>
 
             <div class="slider-row">
               <label for="solar-hour-slider">

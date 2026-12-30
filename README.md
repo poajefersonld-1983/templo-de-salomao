@@ -3,7 +3,7 @@
 Aplicação web interativa em **2D e 3D** do **Templo de Salomão**, modelada fielmente às Escrituras (**1 Reis 6–8**, **2 Crônicas 3–5**, **Êxodo 25–30** e **Ezequiel 8:16 / 47:1**) na escala nativa `1 unidade = 1 côvado` e alinhada geograficamente e astronomicamente ao **Monte Moriá, Jerusalém (`31°46'41" N, 35°14'07" E`)**.
 
 - **Acesse online (GitHub Pages):** https://poajefersonld-1983.github.io/templo-de-salomao/
-- **Download do executável Windows 64-bit (Rust puro, sem dependências externas):** [Última Release (v1.1.0)](https://github.com/poajefersonld-1983/templo-de-salomao/releases/latest) (ou pasta [`release-windows/`](release-windows/))
+- **Download do executável Windows 64-bit (Rust puro, sem dependências externas):** [Última Release (v1.2.0)](https://github.com/poajefersonld-1983/templo-de-salomao/releases/latest) (ou pasta [`release-windows/`](release-windows/))
 
 ---
 
@@ -24,7 +24,7 @@ Aplicação web interativa em **2D e 3D** do **Templo de Salomão**, modelada fi
 ### 3. Alinhamento em Jerusalém, Trópico de Câncer, Sol e Caminho da Lua
 - **Orientação cardeal bíblica:** fachada voltada para o **Leste (`90°`)** e Santo dos Santos a **Oeste (`270°`)**, com relevo contextual do Monte Moriá, Vale do Cedrom, Monte das Oliveiras e Cidade de Davi / Ofel.
 - **Relação ao Trópico de Câncer (`23°26' N`):** Jerusalém está `8,34°` (`~927 km`) ao Norte do Trópico, fazendo com que o Sol culmine sempre ao Sul (`34,8°` no inverno a `81,7°` no verão).
-- **Simulador 24h de Sol e Lua:** fases lunares (Lua Cheia em 15 Nisã / Sucot, Crescente, Quarto Crescente, Minguante e Nova), **caminho celeste 3D da Lua em tubo luminoso**, **projeção do caminho lunar no solo**, **linha de prumo e marcador no chão**, **caminho e projeção lunar em todas as vistas 2D**, estrelas noturnas e atalhos rápidos **`☾ Nascer Lua`** e **`☾ Lua no Alto`**.
+- **Simulador 24h de Sol e Lua com Trava de Sinergia:** cada data astronômica (Equinócio de Outono / 15 Etanim, Equinócio de Primavera / 15 Nisã, Rosh Chodesh / 1º Tishri, Solstício de Verão e Solstício de Inverno) trava automaticamente a **Fase Lunar** correspondente (com cadeado `🔒 Travada à data` e opção de destravar manualmente), exibindo **caminho celeste 3D da Lua em tubo luminoso**, **projeção do caminho lunar no solo**, **linha de prumo e marcador no chão**, **caminho e projeção lunar em todas as vistas 2D**, estrelas noturnas e atalhos rápidos **`☾ Nascer Lua`** e **`☾ Lua no Alto`**.
 
 ### 4. Inspetor Escritural, Renomeação Personalizada e Transparência
 - Clique em qualquer estrutura ou etiqueta no 3D, no 2D ou no Catálogo para consultar versículos, medidas em côvados/metros e a distinção clara entre **Bíblico Explícito** e **Reconstrução Arquitetônica**.
@@ -36,7 +36,7 @@ Aplicação web interativa em **2D e 3D** do **Templo de Salomão**, modelada fi
 
 O executável portátil `release-windows/templo-de-salomao.exe` foi compilado em **Rust puro usando apenas a biblioteca padrão (`std`)**, com **zero dependências externas**, sem gravação em disco, sem acesso à internet e escutando estritamente em `127.0.0.1`.
 
-- **SHA-256 (`v1.1.0`):** `7a219dcb1b300ab4d2be98ba109260e6abde1a306ebe6e3cefe9256a4a3b7834`
+- **SHA-256 (`v1.2.0`):** `a03195a91d5a644711c5cd4ec8253d460c05b0075af33ac15f0be6d44c1ec9d0`
 - Mais detalhes de auditoria e compilação em [`release-windows/README-WINDOWS.md`](release-windows/README-WINDOWS.md).
 
 ---
