@@ -737,6 +737,47 @@ html, body {
   flex-wrap: wrap;
 }
 
+.rename-box {
+  margin-top: 9px;
+  padding-top: 8px;
+  border-top: 1px solid var(--border-soft);
+}
+
+.rename-box label {
+  display: block;
+  font-size: 10.5px;
+  color: var(--text-muted);
+  margin-bottom: 5px;
+}
+
+.rename-row {
+  display: flex;
+  gap: 5px;
+  align-items: center;
+}
+
+.rename-input {
+  flex: 1;
+  min-width: 0;
+  background: #0b0e16;
+  border: 1px solid var(--border-gold);
+  color: var(--text-main);
+  padding: 5px 8px;
+  border-radius: 6px;
+  font-size: 12px;
+}
+
+.rename-input:focus {
+  outline: none;
+  border-color: var(--gold-bright);
+  box-shadow: 0 0 0 2px rgba(234, 185, 85, 0.2);
+}
+
+.rename-row .mini-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
 .fidelity-badge {
   font-size: 10px;
   font-weight: 600;

@@ -5,6 +5,27 @@ import { UIController } from './ui/uiController.js';
 import { computeDaySummary, computeMoonSummary, SOLAR_PRESETS } from './data/astronomy.js';
 import { STRUCTURE_MAP } from './data/scriptureData.js';
 
+const CUSTOM_NAMES_KEY = 'templo_salomao_custom_names_v1';
+
+function loadCustomNames() {
+  try {
+    const raw = localStorage.getItem(CUSTOM_NAMES_KEY);
+    if (!raw) return {};
+    const parsed = JSON.parse(raw);
+    return parsed && typeof parsed === 'object' ? parsed : {};
+  } catch {
+    return {};
+  }
+}
+
+function saveCustomNames(map) {
+  try {
+    localStorage.setItem(CUSTOM_NAMES_KEY, JSON.stringify(map));
+  } catch {
+    // Ignora se localStorage estiver indisponível
+  }
+}
+
 const state = {
   viewMode: '3d', // '3d' | '2d' | 'split'
   cubitStandard: 'standard', // 'standard' | 'royal'
@@ -16,6 +37,7 @@ const state = {
   solarPlaying: false,
   showMoon: true,
   selectedStructureId: 'holy_of_holies',
+  customNames: loadCustomNames(),
 };
 
 const stageEl = document.getElementById('stage-area');
@@ -183,6 +205,20 @@ ui = new UIController(state, {
   zoom2D: (factor) => plan2D.zoomBy(factor),
   reset2D: () => plan2D.resetCamera(),
   selectStructure,
+  setCustomName: (id, rawName) => {
+    if (!STRUCTURE_MAP[id]) return;
+    const trimmed = String(rawName ?? '').trim();
+    if (!trimmed || trimmed === STRUCTURE_MAP[id].name) {
+      delete state.customNames[id];
+    } else {
+      state.customNames[id] = trimmed;
+    }
+    saveCustomNames(state.customNames);
+    scene3D.setCustomNames(state.customNames);
+    plan2D.setCustomNames(state.customNames);
+    ui.renderInspector();
+    ui.renderCatalog();
+  },
   onLayoutChange: () => {
     setTimeout(() => {
       scene3D.resize();
@@ -191,7 +227,9 @@ ui = new UIController(state, {
   },
 });
 
-// Inicialização da telemetria solar e observador de redimensionamento
+// Aplica nomes personalizados salvos e inicializa telemetria solar
+scene3D.setCustomNames(state.customNames);
+plan2D.setCustomNames(state.customNames);
 applySolarUpdate();
 
 const ro = new ResizeObserver(() => {

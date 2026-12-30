@@ -25,6 +25,8 @@ const LABEL_ANCHORS = [
   { id: 'bronze_altar', text: 'Altar de Holocausto', pos: new THREE.Vector3(68, 15, 0) },
 ];
 
+export const DEFAULT_LABEL_TEXTS = Object.fromEntries(LABEL_ANCHORS.map((a) => [a.id, a.text]));
+
 export class TempleSceneManager {
   constructor(canvas, labelsOverlay, hoverTooltip, { onSelectStructure, onCompassUpdate } = {}) {
     this.canvas = canvas;
@@ -111,6 +113,7 @@ export class TempleSceneManager {
     this.showMoon = true;
     this.inspectMode = 'complete';
     this.porchHeight = 30;
+    this.customNames = {};
     this.cameraAnim = null;
     this.clock = new THREE.Clock();
     this.raycaster = new THREE.Raycaster();
@@ -152,7 +155,7 @@ export class TempleSceneManager {
       const hit = this._pickStructure();
       if (hit && STRUCTURE_MAP[hit]) {
         this.canvas.style.cursor = 'pointer';
-        this.hoverTooltip.textContent = STRUCTURE_MAP[hit].name;
+        this.hoverTooltip.textContent = this.customNames[hit] || STRUCTURE_MAP[hit].name;
         this.hoverTooltip.style.left = `${e.clientX - rect.left + 12}px`;
         this.hoverTooltip.style.top = `${e.clientY - rect.top - 10}px`;
         this.hoverTooltip.classList.remove('hidden');
@@ -209,6 +212,13 @@ export class TempleSceneManager {
     this.camera.aspect = w / h;
     this.camera.updateProjectionMatrix();
     this.renderer.setSize(w, h, false);
+  }
+
+  setCustomNames(customNames = {}) {
+    this.customNames = { ...customNames };
+    for (const { anchor, el } of this.labelElements) {
+      el.textContent = this.customNames[anchor.id] || anchor.text;
+    }
   }
 
   setPorchHeight(heightCubits) {

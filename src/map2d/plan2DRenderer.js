@@ -28,6 +28,7 @@ export class Plan2DRenderer {
     this.solarHour = 7.25;
     this.lunarPhase = 'full_moon';
     this.showMoon = true;
+    this.customNames = {};
 
     // Câmera 2D: world (côvados) -> screen
     this.panX = 28; // centro X inicial em côvados
@@ -171,6 +172,15 @@ export class Plan2DRenderer {
     this.cssHeight = h;
     this.dpr = dpr;
     this.render();
+  }
+
+  setCustomNames(customNames = {}) {
+    this.customNames = { ...customNames };
+    this.render();
+  }
+
+  labelFor(id, fallback) {
+    return this.customNames[id] || fallback;
   }
 
   setViewType(viewType) {
@@ -650,14 +660,14 @@ export class Plan2DRenderer {
     // Colunas Jaquim (Sul +Z) e Boaz (Norte -Z)
     this._circle(ctx, 42.5, 5.5, 1.91, '#c28542', '#ffd28c', 1.8);
     this._circle(ctx, 42.5, -5.5, 1.91, '#c28542', '#ffd28c', 1.8);
-    this._label(ctx, 42.5, 9.2, 'Jaquim (Sul)', { color: '#ffcb7d', size: 10, bold: true });
-    this._label(ctx, 42.5, -9.2, 'Boaz (Norte)', { color: '#ffcb7d', size: 10, bold: true });
+    this._label(ctx, 42.5, 9.2, this.labelFor('pillar_jachin', 'Jaquim (Sul)'), { color: '#ffcb7d', size: 10, bold: true });
+    this._label(ctx, 42.5, -9.2, this.labelFor('pillar_boaz', 'Boaz (Norte)'), { color: '#ffcb7d', size: 10, bold: true });
 
     // Altar de Holocausto (20×20) + Rampa Sul
     this._rect(ctx, 58, -10, 78, 10, 'rgba(194, 133, 66, 0.35)', '#e09b50', 2);
     this._rect(ctx, 62, -6, 74, 6, 'rgba(255, 110, 40, 0.38)', '#ff8c42', 1);
     this._rect(ctx, 65.8, 10, 70.2, 24, 'rgba(194, 133, 66, 0.25)', '#c28542', 1);
-    this._label(ctx, 68, 0, 'Altar (20×20)', { color: '#ffd9b3', size: 10, bold: true });
+    this._label(ctx, 68, 0, this.labelFor('bronze_altar', 'Altar (20×20)'), { color: '#ffd9b3', size: 10, bold: true });
 
     // Mar de Fundição (Ø 10 côv, Sudeste) + 12 Bois nas 4 direções
     for (const [ox, oz] of [
@@ -666,7 +676,7 @@ export class Plan2DRenderer {
       this._circle(ctx, ox, oz, 0.9, '#8c5a2b', '#d9a060', 1);
     }
     this._circle(ctx, 52, 18, 5.0, 'rgba(29, 108, 148, 0.55)', '#e09b50', 2.2);
-    this._label(ctx, 52, 18, 'Mar Ø10', { color: '#bde8ff', size: 10, bold: true });
+    this._label(ctx, 52, 18, this.labelFor('molten_sea', 'Mar Ø10'), { color: '#bde8ff', size: 10, bold: true });
 
     // 10 Pias Móveis (5 Sul + 5 Norte)
     for (const lx of [2, 11, 20, 29, 38]) {
@@ -677,9 +687,9 @@ export class Plan2DRenderer {
     }
 
     // Rótulos internos
-    this._label(ctx, -20, -4.5, 'SANTO DOS SANTOS', { color: '#ffe58f', size: 10, bold: true });
-    this._label(ctx, 10, 0, 'LUGAR SANTO (40×20)', { color: '#ffe58f', size: 11, bold: true });
-    this._label(ctx, 35, 0, 'Pórtico', { color: '#e6d7bb', size: 10, bold: true });
+    this._label(ctx, -20, -4.5, this.labelFor('holy_of_holies', 'SANTO DOS SANTOS'), { color: '#ffe58f', size: 10, bold: true });
+    this._label(ctx, 10, 0, this.labelFor('holy_place', 'LUGAR SANTO (40×20)'), { color: '#ffe58f', size: 11, bold: true });
+    this._label(ctx, 35, 0, this.labelFor('porch_ulam', 'Pórtico'), { color: '#e6d7bb', size: 10, bold: true });
     this._label(ctx, 35, -45, 'NORTE (0° · Lado Esquerdo)', { color: '#9cd0ff', size: 11, bold: true });
     this._label(ctx, 35, 45, 'SUL (180° · Lado Direito · Dir. Trópico de Câncer)', { color: '#ffba75', size: 11, bold: true });
 
@@ -795,7 +805,13 @@ export class Plan2DRenderer {
     // Coluna Jaquim/Boaz (18 + 5 côv)
     this._rect(ctx, 41.3, -24, 43.7, -6, 'rgba(194, 133, 66, 0.65)', '#ffd08a', 1.5);
     this._rect(ctx, 40.7, -29, 44.3, -24, 'rgba(220, 155, 80, 0.7)', '#ffd08a', 1.5);
-    this._label(ctx, 42.5, -31.5, 'Jaquim/Boaz (18+5)', { color: '#ffcb7d', size: 9 });
+    this._label(
+      ctx,
+      42.5,
+      -31.5,
+      `${this.labelFor('pillar_jachin', 'Jaquim')}/${this.labelFor('pillar_boaz', 'Boaz')} (18+5)`,
+      { color: '#ffcb7d', size: 9 }
+    );
 
     // Altar de Holocausto (20×10 côv)
     this._rect(ctx, 58, -10, 78, 0, 'rgba(194, 133, 66, 0.45)', '#e09b50', 2);

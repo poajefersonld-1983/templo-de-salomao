@@ -7,6 +7,16 @@ import {
   STRUCTURES,
 } from '../data/scriptureData.js';
 import { cardinalLabel, formatHour, SOLAR_PRESETS } from '../data/astronomy.js';
+import { DEFAULT_LABEL_TEXTS } from '../three/sceneManager.js';
+
+function escapeHtml(str) {
+  return String(str ?? '')
+    .replaceAll('&', '&amp;')
+    .replaceAll('<', '&lt;')
+    .replaceAll('>', '&gt;')
+    .replaceAll('"', '&quot;')
+    .replaceAll("'", '&#39;');
+}
 
 export class UIController {
   constructor(state, callbacks) {
@@ -235,6 +245,9 @@ export class UIController {
   renderInspector() {
     const item = STRUCTURE_MAP[this.state.selectedStructureId] || STRUCTURES[0];
     const cubit = CUBIT_STANDARDS[this.state.cubitStandard];
+    const customName = this.state.customNames?.[item.id] || '';
+    const displayName = customName || item.name;
+    const inputDefaultVal = customName || DEFAULT_LABEL_TEXTS[item.id] || item.name;
 
     const dimsHtml = item.dimensionsCubits
       .map((d) => {
@@ -265,11 +278,27 @@ export class UIController {
     this.tabInspector.innerHTML = `
       <div class="inspector-card">
         <div class="inspector-header">
-          <h3>${item.name}</h3>
+          <h3>${escapeHtml(displayName)}</h3>
           <span class="hebrew-sub">${item.hebrew}</span>
           <div class="badge-row">
             <span class="fidelity-badge fidelity-${item.fidelity}">${FIDELITY_LABELS[item.fidelity]}</span>
             <span class="cat-badge">${CATEGORY_LABELS[item.category]}</span>
+          </div>
+
+          <div class="rename-box">
+            <label for="input-custom-name">Renomear elemento / etiqueta</label>
+            <div class="rename-row">
+              <input
+                type="text"
+                id="input-custom-name"
+                class="rename-input"
+                maxlength="60"
+                value="${escapeHtml(inputDefaultVal)}"
+                placeholder="Digite o novo nome..."
+              />
+              <button type="button" id="btn-save-custom-name" class="mini-btn primary">Salvar</button>
+              <button type="button" id="btn-reset-custom-name" class="mini-btn" ${customName ? '' : 'disabled'} title="Voltar ao nome padrão">Restaurar</button>
+            </div>
           </div>
         </div>
 
@@ -298,6 +327,18 @@ export class UIController {
       </div>
     `;
 
+    const renameInput = document.getElementById('input-custom-name');
+    const saveRename = () => {
+      this.cb.setCustomName(item.id, renameInput.value);
+    };
+    document.getElementById('btn-save-custom-name').addEventListener('click', saveRename);
+    renameInput.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') saveRename();
+    });
+    document.getElementById('btn-reset-custom-name').addEventListener('click', () => {
+      this.cb.setCustomName(item.id, '');
+    });
+
     document.getElementById('btn-focus-selected').addEventListener('click', () => {
       if (item.cameraPreset) {
         this.cb.flyTo(item.cameraPreset.pos, item.cameraPreset.target);
@@ -307,22 +348,27 @@ export class UIController {
 
   renderCatalog() {
     const q = this.catalogSearch.trim().toLowerCase();
-    const filtered = STRUCTURES.filter(
-      (s) =>
+    const filtered = STRUCTURES.filter((s) => {
+      const effectiveName = this.state.customNames?.[s.id] || s.name;
+      return (
         !q ||
+        effectiveName.toLowerCase().includes(q) ||
         s.name.toLowerCase().includes(q) ||
         s.hebrew.toLowerCase().includes(q) ||
         s.description.toLowerCase().includes(q)
-    );
+      );
+    });
 
     const listHtml = filtered
-      .map(
-        (s) => `
+      .map((s) => {
+        const effectiveName = this.state.customNames?.[s.id] || s.name;
+        const customTag = this.state.customNames?.[s.id] ? ' · Renomeado' : '';
+        return `
         <button type="button" class="catalog-item ${s.id === this.state.selectedStructureId ? 'active' : ''}" data-select-id="${s.id}">
-          <span class="catalog-item-title">${s.name}</span>
-          <span class="catalog-item-meta">${CATEGORY_LABELS[s.category]} · ${FIDELITY_LABELS[s.fidelity]}</span>
-        </button>`
-      )
+          <span class="catalog-item-title">${escapeHtml(effectiveName)}</span>
+          <span class="catalog-item-meta">${CATEGORY_LABELS[s.category]} · ${FIDELITY_LABELS[s.fidelity]}${customTag}</span>
+        </button>`;
+      })
       .join('');
 
     this.tabCatalog.innerHTML = `
