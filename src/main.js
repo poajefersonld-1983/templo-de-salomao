@@ -1,6 +1,7 @@
 import './style.css';
 import { TempleSceneManager } from './three/sceneManager.js';
 import { Plan2DRenderer } from './map2d/plan2DRenderer.js';
+import { SatelliteRenderer } from './satellite/satelliteRenderer.js';
 import { UIController } from './ui/uiController.js';
 import { computeDaySummary, computeMoonSummary, SOLAR_PRESETS } from './data/astronomy.js';
 import { STRUCTURE_MAP } from './data/scriptureData.js';
@@ -47,10 +48,13 @@ const labelsOverlay = document.getElementById('labels-3d-overlay');
 const hoverTooltip = document.getElementById('hover-tooltip-3d');
 const canvas2D = document.getElementById('canvas-2d');
 const hud2DCoords = document.getElementById('hud-2d-coords');
+const canvasSat = document.getElementById('canvas-sat');
+const hudSatCoords = document.getElementById('hud-sat-coords');
 
 let ui;
 let scene3D;
 let plan2D;
+let satView;
 
 function selectStructure(id, flyCamera = false) {
   if (!STRUCTURE_MAP[id]) return;
@@ -76,6 +80,10 @@ plan2D = new Plan2DRenderer(canvas2D, hud2DCoords, {
   onSelectStructure: (id) => selectStructure(id, false),
 });
 
+satView = new SatelliteRenderer(canvasSat, hudSatCoords, {
+  onSelectStructure: (id) => selectStructure(id, false),
+});
+
 function applySolarUpdate() {
   if (state.lunarLocked) {
     const preset = SOLAR_PRESETS[state.solarPreset] || SOLAR_PRESETS.equinox_autumn;
@@ -93,6 +101,13 @@ function applySolarUpdate() {
   plan2D.solarHour = state.solarHour;
   plan2D.showMoon = state.showMoon;
   plan2D.render();
+
+  satView.solarPreset = state.solarPreset;
+  satView.lunarPhase = state.lunarPhase;
+  satView.solarHour = state.solarHour;
+  satView.showMoon = state.showMoon;
+  satView.render();
+
   ui.syncLunarLockUI(state.solarPreset, state.lunarPhase, state.lunarLocked);
   ui.updateSolarTelemetry(sunPos, summary, state.solarHour, state.solarPlaying, moonPos, moonSummary);
 }
@@ -101,9 +116,15 @@ ui = new UIController(state, {
   setViewMode: (mode) => {
     state.viewMode = mode;
     stageEl.dataset.mode = mode;
+    const isSat = mode.startsWith('sat_');
+    if (isSat) {
+      satView.setMode(mode);
+      ui.syncSatelliteToolbar(mode, satView.showLandmarks);
+    }
     requestAnimationFrame(() => {
       scene3D.resize();
       plan2D.resize();
+      satView.resize();
       if (mode === '2d' || mode === 'split') {
         plan2D.resetCamera();
       }
@@ -113,6 +134,8 @@ ui = new UIController(state, {
     state.cubitStandard = std;
     plan2D.cubitStandard = std;
     plan2D.render();
+    satView.cubitStandard = std;
+    satView.render();
     ui.renderInspector();
   },
   setPorchHeight: (heightCubits) => {
@@ -137,12 +160,14 @@ ui = new UIController(state, {
     scene3D.flyToPreset(presetName);
   },
   flyTo: (pos, target) => {
-    if (state.viewMode === '2d') {
-      state.viewMode = 'split';
-      stageEl.dataset.mode = 'split';
+    if (state.viewMode === '2d' || state.viewMode.startsWith('sat_')) {
+      state.viewMode = '3d';
+      stageEl.dataset.mode = '3d';
+      document.querySelectorAll('#view-mode-group .seg-btn').forEach((b) => {
+        b.classList.toggle('active', b.dataset.view === '3d');
+      });
       requestAnimationFrame(() => {
         scene3D.resize();
-        plan2D.resize();
         scene3D.flyTo(pos, target);
       });
     } else {
@@ -225,6 +250,26 @@ ui = new UIController(state, {
   },
   zoom2D: (factor) => plan2D.zoomBy(factor),
   reset2D: () => plan2D.resetCamera(),
+  setSatHypothesis: (hyp) => {
+    satView.hypothesis = hyp;
+    satView.render();
+  },
+  setSatOpacity: (val) => {
+    satView.overlayOpacity = val;
+    satView.render();
+  },
+  toggleSatLandmarks: () => {
+    satView.showLandmarks = !satView.showLandmarks;
+    satView.render();
+    return satView.showLandmarks;
+  },
+  toggleSatAstro: () => {
+    satView.showAstro = !satView.showAstro;
+    satView.render();
+    return satView.showAstro;
+  },
+  zoomSat: (factor) => satView.zoomBy(factor),
+  resetSat: () => satView.resetCamera(),
   selectStructure,
   setCustomName: (id, rawName) => {
     if (!STRUCTURE_MAP[id]) return;
@@ -237,6 +282,7 @@ ui = new UIController(state, {
     saveCustomNames(state.customNames);
     scene3D.setCustomNames(state.customNames);
     plan2D.setCustomNames(state.customNames);
+    satView.setCustomNames(state.customNames);
     ui.renderInspector();
     ui.renderCatalog();
   },
@@ -244,6 +290,7 @@ ui = new UIController(state, {
     setTimeout(() => {
       scene3D.resize();
       plan2D.resize();
+      satView.resize();
     }, 220);
   },
 });
@@ -251,11 +298,13 @@ ui = new UIController(state, {
 // Aplica nomes personalizados salvos e inicializa telemetria solar
 scene3D.setCustomNames(state.customNames);
 plan2D.setCustomNames(state.customNames);
+satView.setCustomNames(state.customNames);
 applySolarUpdate();
 
 const ro = new ResizeObserver(() => {
   scene3D.resize();
   plan2D.resize();
+  satView.resize();
 });
 ro.observe(stageEl);
 

@@ -28,6 +28,9 @@
             <button type="button" class="seg-btn active" data-view="3d">3D</button>
             <button type="button" class="seg-btn" data-view="2d">Planta 2D</button>
             <button type="button" class="seg-btn" data-view="split">Dividido</button>
+            <button type="button" class="seg-btn" data-view="sat_original" title="Foto real de satélite atual do Monte do Templo em Jerusalém">Satélite Atual</button>
+            <button type="button" class="seg-btn" data-view="sat_overlay" title="Satélite atual com o Domo da Rocha e o Templo de Salomão sobreposto">Satélite + Templo</button>
+            <button type="button" class="seg-btn" data-view="sat_didactic" title="Simulação didática de satélite sem o Domo da Rocha, com o Templo no local">Satélite Didático</button>
           </div>
         </div>
 
@@ -222,6 +225,35 @@
           </div>
           <canvas id="canvas-2d"></canvas>
           <div id="hud-2d-coords" class="hud-2d-coords">X: 0 côv (L/O) · Z: 0 côv (N/S)</div>
+        </div>
+
+        <!-- Container Satélite (3 abas: Atual, Satélite + Templo, Didático) -->
+        <div id="view-satellite" class="viewport-pane viewport-satellite">
+          <div class="toolbar-2d toolbar-sat">
+            <div class="sat-left-tools">
+              <span id="sat-mode-pill" class="sat-mode-pill">Satélite Atual · Jerusalém</span>
+              <div class="segmented hidden" id="sat-hypothesis-group" role="group" aria-label="Hipótese arqueológica">
+                <button type="button" class="seg-btn active" data-hyp="central" title="Consenso majoritário sobre a Pedra Fundamental (Domo da Rocha)">Central (Domo)</button>
+                <button type="button" class="seg-btn" data-hyp="north" title="Hipótese Norte — Domo das Tábuas (A. Kaufman)">Norte</button>
+                <button type="button" class="seg-btn" data-hyp="south" title="Hipótese Sul — entre o Domo e Al-Aqsa (T. Sagiv)">Sul</button>
+                <button type="button" class="seg-btn" data-hyp="all" title="Comparar as 3 hipóteses simultaneamente">Todas</button>
+              </div>
+              <label id="sat-opacity-wrap" class="sat-opacity-wrap hidden" for="sat-opacity-slider">
+                <span>Opacidade</span>
+                <input id="sat-opacity-slider" type="range" min="15" max="100" step="5" value="85" />
+                <strong id="sat-opacity-val">85%</strong>
+              </label>
+            </div>
+            <div class="tools-2d-right">
+              <button type="button" id="btn-sat-landmarks" class="mini-btn active" title="Mostrar marcos atuais no satélite">Marcos</button>
+              <button type="button" id="btn-sat-astro" class="mini-btn" title="Projetar caminho do Sol e da Lua sobre o satélite">Sol &amp; Lua</button>
+              <button type="button" id="btn-sat-zoom-in" class="mini-btn" title="Aproximar">+</button>
+              <button type="button" id="btn-sat-zoom-out" class="mini-btn" title="Afastar">−</button>
+              <button type="button" id="btn-sat-reset" class="mini-btn" title="Centralizar no Monte do Templo">Ajustar</button>
+            </div>
+          </div>
+          <canvas id="canvas-sat"></canvas>
+          <div id="hud-sat-coords" class="hud-2d-coords">Jerusalém · 31.77808° N, 35.23541° E</div>
         </div>
       </section>
 

@@ -166,6 +166,34 @@ export class UIController {
     document.getElementById('btn-2d-zoom-out').addEventListener('click', () => this.cb.zoom2D(0.8));
     document.getElementById('btn-2d-reset').addEventListener('click', () => this.cb.reset2D());
 
+    // Controles das 3 abas de Satélite
+    document.getElementById('sat-hypothesis-group').addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-hyp]');
+      if (!btn) return;
+      this.cb.setSatHypothesis(btn.dataset.hyp);
+      this._setSegmentedActive('sat-hypothesis-group', 'hyp', btn.dataset.hyp);
+    });
+
+    const satOpacitySlider = document.getElementById('sat-opacity-slider');
+    const satOpacityVal = document.getElementById('sat-opacity-val');
+    satOpacitySlider.addEventListener('input', () => {
+      const pct = Number(satOpacitySlider.value);
+      satOpacityVal.textContent = `${pct}%`;
+      this.cb.setSatOpacity(pct / 100);
+    });
+
+    document.getElementById('btn-sat-landmarks').addEventListener('click', (e) => {
+      const active = this.cb.toggleSatLandmarks();
+      e.currentTarget.classList.toggle('active', active);
+    });
+    document.getElementById('btn-sat-astro').addEventListener('click', (e) => {
+      const active = this.cb.toggleSatAstro();
+      e.currentTarget.classList.toggle('active', active);
+    });
+    document.getElementById('btn-sat-zoom-in').addEventListener('click', () => this.cb.zoomSat(1.25));
+    document.getElementById('btn-sat-zoom-out').addEventListener('click', () => this.cb.zoomSat(0.8));
+    document.getElementById('btn-sat-reset').addEventListener('click', () => this.cb.resetSat());
+
     // Abas do painel direito
     document.getElementById('right-tabs').addEventListener('click', (e) => {
       const btn = e.target.closest('[data-tab]');
@@ -215,6 +243,24 @@ export class UIController {
     document.querySelectorAll('.tab-content').forEach((c) => {
       c.classList.toggle('active', c.id === `tab-${tabId}`);
     });
+  }
+
+  syncSatelliteToolbar(mode, showLandmarks) {
+    const pill = document.getElementById('sat-mode-pill');
+    const hypGroup = document.getElementById('sat-hypothesis-group');
+    const opWrap = document.getElementById('sat-opacity-wrap');
+    const lmBtn = document.getElementById('btn-sat-landmarks');
+
+    const titles = {
+      sat_original: 'Satélite Atual · Monte do Templo (Jerusalém)',
+      sat_overlay: 'Satélite + Templo · Sobreposição sobre o Domo da Rocha',
+      sat_didactic: 'Satélite Didático · Templo de Salomão sem o Domo',
+    };
+    if (pill && titles[mode]) pill.textContent = titles[mode];
+    const isOverlay = mode === 'sat_overlay';
+    hypGroup?.classList.toggle('hidden', !isOverlay);
+    opWrap?.classList.toggle('hidden', !isOverlay);
+    lmBtn?.classList.toggle('active', Boolean(showLandmarks));
   }
 
   syncLunarLockUI(solarPresetId, lunarPhaseId, lunarLocked) {

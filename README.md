@@ -3,7 +3,7 @@
 Aplicação web interativa em **2D e 3D** do **Templo de Salomão**, modelada fielmente às Escrituras (**1 Reis 6–8**, **2 Crônicas 3–5**, **Êxodo 25–30** e **Ezequiel 8:16 / 47:1**) na escala nativa `1 unidade = 1 côvado` e alinhada geograficamente e astronomicamente ao **Monte Moriá, Jerusalém (`31°46'41" N, 35°14'07" E`)**.
 
 - **Acesse online (GitHub Pages):** https://poajefersonld-1983.github.io/templo-de-salomao/
-- **Download do executável Windows 64-bit (Rust puro, sem dependências externas):** [Última Release (v1.2.0)](https://github.com/poajefersonld-1983/templo-de-salomao/releases/latest) (ou pasta [`release-windows/`](release-windows/))
+- **Download do executável Windows 64-bit (Rust puro, sem dependências externas):** [Última Release (v1.3.0)](https://github.com/poajefersonld-1983/templo-de-salomao/releases/latest) (ou pasta [`release-windows/`](release-windows/))
 
 ---
 
@@ -21,12 +21,17 @@ Aplicação web interativa em **2D e 3D** do **Templo de Salomão**, modelada fi
 - **Planta Térreo**, **2º e 3º Andares** (ressaltos 5→6→7 côv), **Corte Longitudinal L–O** e **Mapa de Jerusalém & Trópico**.
 - **Modo Dividido (3D + 2D)** sincronizado, zoom, pan, cotas dinâmicas e **Régua de Medição** em côvados e metros.
 
-### 3. Alinhamento em Jerusalém, Trópico de Câncer, Sol e Caminho da Lua
+### 3. Visões de Satélite de Jerusalém (3 Abas Interativas)
+- **`Satélite Atual`:** imagem real de satélite do Monte do Templo em Jerusalém (Zoom 19), com zoom, pan, coordenadas Lat/Lon ao vivo, marcos atuais e escala em côvados/metros.
+- **`Satélite + Templo`:** foto atual com o Domo da Rocha visível e a planta do Templo de Salomão sobreposta em escala real (`0,45 m` ou `0,525 m`), slider de opacidade (`15–100%`), alternância entre as **3 hipóteses arqueológicas** (*Consenso Central / Domo da Rocha*, *Hipótese Norte / Domo das Tábuas* e *Hipótese Sul / entre Domo e Al-Aqsa*), sincronização de nomes personalizados e projeção opcional de Sol e Lua.
+- **`Satélite Didático`:** reconstrução didática em vista de satélite com o Domo da Rocha removido digitalmente e o Templo de Salomão posicionado no local com sombras solares coerentes com a fotografia aérea.
+
+### 4. Alinhamento em Jerusalém, Trópico de Câncer, Sol e Caminho da Lua
 - **Orientação cardeal bíblica:** fachada voltada para o **Leste (`90°`)** e Santo dos Santos a **Oeste (`270°`)**, com relevo contextual do Monte Moriá, Vale do Cedrom, Monte das Oliveiras e Cidade de Davi / Ofel.
 - **Relação ao Trópico de Câncer (`23°26' N`):** Jerusalém está `8,34°` (`~927 km`) ao Norte do Trópico, fazendo com que o Sol culmine sempre ao Sul (`34,8°` no inverno a `81,7°` no verão).
 - **Simulador 24h de Sol e Lua com Trava de Sinergia:** cada data astronômica (Equinócio de Outono / 15 Etanim, Equinócio de Primavera / 15 Nisã, Rosh Chodesh / 1º Tishri, Solstício de Verão e Solstício de Inverno) trava automaticamente a **Fase Lunar** correspondente (com cadeado `🔒 Travada à data` e opção de destravar manualmente), exibindo **caminho celeste 3D da Lua em tubo luminoso**, **projeção do caminho lunar no solo**, **linha de prumo e marcador no chão**, **caminho e projeção lunar em todas as vistas 2D**, estrelas noturnas e atalhos rápidos **`☾ Nascer Lua`** e **`☾ Lua no Alto`**.
 
-### 4. Inspetor Escritural, Renomeação Personalizada e Transparência
+### 5. Inspetor Escritural, Renomeação Personalizada e Transparência
 - Clique em qualquer estrutura ou etiqueta no 3D, no 2D ou no Catálogo para consultar versículos, medidas em côvados/metros e a distinção clara entre **Bíblico Explícito** e **Reconstrução Arquitetônica**.
 - **Renomear elementos e etiquetas:** no topo do painel direito (**Inspetor**), você pode alterar livremente o nome exibido de qualquer elemento (como `Jaquim (Sul)` e `Boaz (Norte)`), com atualização instantânea no 3D, 2D e Catálogo, salvamento automático no navegador e botão **Restaurar**.
 
@@ -36,7 +41,7 @@ Aplicação web interativa em **2D e 3D** do **Templo de Salomão**, modelada fi
 
 O executável portátil `release-windows/templo-de-salomao.exe` foi compilado em **Rust puro usando apenas a biblioteca padrão (`std`)**, com **zero dependências externas**, sem gravação em disco, sem acesso à internet e escutando estritamente em `127.0.0.1`.
 
-- **SHA-256 (`v1.2.0`):** `a03195a91d5a644711c5cd4ec8253d460c05b0075af33ac15f0be6d44c1ec9d0`
+- **SHA-256 (`v1.3.0`):** `6f372f6b8da42dc24772a56f9514c6138c93ae9d135aba4c4625652759ca96fb`
 - Mais detalhes de auditoria e compilação em [`release-windows/README-WINDOWS.md`](release-windows/README-WINDOWS.md).
 
 ---

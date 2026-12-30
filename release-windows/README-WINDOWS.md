@@ -42,7 +42,7 @@ O programa foi projetado e compilado com rigor de auditoria e transparência:
 O hash oficial registrado em `SHA256SUMS.txt` é:
 
 ```text
-a03195a91d5a644711c5cd4ec8253d460c05b0075af33ac15f0be6d44c1ec9d0  templo-de-salomao.exe
+6f372f6b8da42dc24772a56f9514c6138c93ae9d135aba4c4625652759ca96fb  templo-de-salomao.exe
 ```
 
 No Prompt de Comando (CMD) ou PowerShell do Windows, você pode conferir que o arquivo não foi alterado executando:
